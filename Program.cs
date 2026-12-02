@@ -435,6 +435,7 @@ else
 
 #region ColaBanco
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 /*Cliente cliente1=new Cliente();
 cliente1.Nombre="Ruben";
@@ -575,7 +576,7 @@ void Ejemplo()
     Ejemplo();
 }
 Ejemplo();
-fin de funcion mal realizada recursiva*/
+fin de funcion mal realizada recursiva
 
 static int Sumar(int n)
 {
@@ -609,6 +610,315 @@ else
     Console.WriteLine("Es menor");
 
 Console.WriteLine(valor);*/
+#endregion
+
+#region arbolesbinarios
+/*
+Producto electronico=new Producto();
+electronico.Codigo=100;
+electronico.Nombre="Laptop";
+electronico.Precio=1200M;
+electronico.Stock=10;
+
+Console.WriteLine(electronico.ToString());*/
+
+using System;
+ArbolBST arbol = new ArbolBST();
+
+int opcion;
+
+do
+{
+    Console.WriteLine("\n===================");
+    Console.WriteLine("====== INVENTARIO ======");
+    Console.WriteLine("1. Insertar Producto");
+    Console.WriteLine("2. Buscar Producto");
+    Console.WriteLine("3. Eliminar Producto");
+    Console.WriteLine("4. Mostrar Productos");
+    Console.WriteLine("5. Profundidad");
+    Console.WriteLine("6. Salir");
+
+    opcion = Convert.ToInt32(
+        Console.ReadLine());
+
+    switch (opcion)
+    {
+        case 1:
+
+            Producto producto =
+                new Producto();
+
+            Console.Write("Código: ");
+            producto.Codigo =
+                Convert.ToInt32(
+                    Console.ReadLine());
+
+            Console.Write("Nombre: ");
+            producto.Nombre =
+                Console.ReadLine();
+
+            Console.Write("Precio: ");
+            producto.Precio =
+                Convert.ToDecimal(
+                    Console.ReadLine());
+
+            Console.Write("Stock: ");
+            producto.Stock =
+                Convert.ToInt32(
+                    Console.ReadLine());
+
+            arbol.Insertar(producto);
+
+            Console.WriteLine(
+                "Producto ingresado.");
+
+            break;
+
+        case 2:
+
+            Console.Write(
+                "Código a buscar: ");
+
+            int codigo =
+                Convert.ToInt32(
+                    Console.ReadLine());
+
+            Producto? encontrado =
+                arbol.Buscar(codigo);
+
+            if (encontrado != null)
+            {
+                Console.WriteLine(
+                    "Producto encontrado:");
+
+                Console.WriteLine(
+                    encontrado);
+            }
+            else
+            {
+                Console.WriteLine(
+                    "Producto no encontrado.");
+            }
+
+            break;
+
+        case 3:
+
+            Console.Write(
+                "Código a eliminar: ");
+
+            codigo =
+                Convert.ToInt32(
+                    Console.ReadLine());
+
+            arbol.Eliminar(codigo);
+
+            Console.WriteLine(
+                "Producto eliminado.");
+
+            break;
+
+        case 4:
+
+            Console.WriteLine(
+                "\n=== INVENTARIO ===");
+
+            arbol.Mostrar();
+
+            break;
+
+        case 5:
+
+            Console.WriteLine(
+                $"Profundidad del árbol: {arbol.Profundidad()}");
+
+            break;
+    }
+
+} while (opcion != 6);
+class Producto
+{
+    public int Codigo { get; set; }
+
+    public string? Nombre { get; set; }
+
+    public decimal Precio { get; set; }
+
+    public int Stock { get; set; }
+
+    public override string ToString()
+    {
+        return $"Código: {Codigo} | Nombre: {Nombre} | Precio: {Precio:C} | Stock: {Stock}";
+    }
+}
+
+class Nodo
+{
+    public Producto Producto;
+
+    public Nodo? Izquierdo;
+
+    public Nodo? Derecho;
+
+    public Nodo(Producto producto)
+    {
+        Producto = producto;
+    }
+}
+
+class ArbolBST
+{
+    private Nodo? raiz;
+
+    public void Insertar(Producto producto)
+    {
+        raiz = InsertarRecursivo(raiz, producto);
+    }
+
+    private Nodo InsertarRecursivo(Nodo? nodo, Producto producto)
+    {
+        if (nodo == null)
+            return new Nodo(producto);
+
+        if (producto.Codigo < nodo.Producto.Codigo)
+        {
+            nodo.Izquierdo =
+                InsertarRecursivo(
+                    nodo.Izquierdo,
+                    producto);
+        }
+        else if (producto.Codigo > nodo.Producto.Codigo)
+        {
+            nodo.Derecho =
+                InsertarRecursivo(
+                    nodo.Derecho,
+                    producto);
+        }
+
+        return nodo;
+    }
+
+    public Producto? Buscar(int codigo)
+    {
+        return BuscarRecursivo(raiz, codigo);
+    }
+
+    private Producto? BuscarRecursivo(
+        Nodo? nodo,
+        int codigo)
+    {
+        if (nodo == null)
+            return null;
+
+        if (nodo.Producto.Codigo == codigo)
+            return nodo.Producto;
+
+        if (codigo < nodo.Producto.Codigo)
+            return BuscarRecursivo(nodo.Izquierdo, codigo);
+
+        return BuscarRecursivo(nodo.Derecho, codigo);
+    }
+
+    public void Mostrar()
+    {
+        InOrden(raiz);
+    }
+
+    private void InOrden(Nodo? nodo)
+    {
+        if (nodo != null)
+        {
+            InOrden(nodo.Izquierdo);
+
+            Console.WriteLine(nodo.Producto);
+
+            InOrden(nodo.Derecho);
+        }
+    }
+
+    public int Profundidad()
+    {
+        return CalcularProfundidad(raiz);
+    }
+
+    private int CalcularProfundidad(Nodo? nodo)
+    {
+        if (nodo == null)
+            return 0;
+
+        int izquierda =
+            CalcularProfundidad(
+                nodo.Izquierdo);
+
+        int derecha =
+            CalcularProfundidad(
+                nodo.Derecho);
+
+        return Math.Max(
+            izquierda,
+            derecha) + 1;
+    }
+
+    public void Eliminar(int codigo)
+    {
+        raiz = EliminarRecursivo(
+            raiz,
+            codigo);
+    }
+
+    private Nodo? EliminarRecursivo(
+        Nodo? nodo,
+        int codigo)
+    {
+        if (nodo == null)
+            return null;
+
+        if (codigo < nodo.Producto.Codigo)
+        {
+            nodo.Izquierdo =
+                EliminarRecursivo(
+                    nodo.Izquierdo,
+                    codigo);
+        }
+        else if (codigo > nodo.Producto.Codigo)
+        {
+            nodo.Derecho =
+                EliminarRecursivo(
+                    nodo.Derecho,
+                    codigo);
+        }
+        else
+        {
+            if (nodo.Izquierdo == null)
+                return nodo.Derecho;
+
+            if (nodo.Derecho == null)
+                return nodo.Izquierdo;
+
+            int minimo =
+                Minimo(nodo.Derecho);
+
+            nodo.Producto.Codigo = minimo;
+
+            nodo.Derecho =
+                EliminarRecursivo(
+                    nodo.Derecho,
+                    minimo);
+        }
+
+        return nodo;
+    }
+
+    private int Minimo(Nodo nodo)
+    {
+        while (nodo.Izquierdo != null)
+        {
+            nodo = nodo.Izquierdo;
+        }
+
+        return nodo.Producto.Codigo;
+    }
+}
 #endregion
 
 
