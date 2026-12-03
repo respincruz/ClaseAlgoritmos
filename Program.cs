@@ -634,9 +634,11 @@ do
     Console.WriteLine("1. Insertar Producto");
     Console.WriteLine("2. Buscar Producto");
     Console.WriteLine("3. Eliminar Producto");
-    Console.WriteLine("4. Mostrar Productos");
-    Console.WriteLine("5. Profundidad");
-    Console.WriteLine("6. Salir");
+    Console.WriteLine("4. Mostrar Productos InOrden");
+    Console.WriteLine("5. Mostrar Productos PreOrden");
+    Console.WriteLine("6. Mostrar Productos PostOrden");
+    Console.WriteLine("7. Profundidad");
+    Console.WriteLine("8. Salir");
 
     opcion = Convert.ToInt32(
         Console.ReadLine());
@@ -721,13 +723,30 @@ do
         case 4:
 
             Console.WriteLine(
-                "\n=== INVENTARIO ===");
+                "\n=== INVENTARIO InOrden===");
 
             arbol.Mostrar();
 
             break;
 
-        case 5:
+         case 5:
+
+            Console.WriteLine(
+                "\n=== INVENTARIO PreOrden===");
+
+            arbol.PreOrden();
+
+            break;
+         case 6:
+
+            Console.WriteLine(
+                "\n=== INVENTARIO PosOrden===");
+
+            arbol.PosOrden();
+
+            break;
+
+        case 7:
 
             Console.WriteLine(
                 $"Profundidad del árbol: {arbol.Profundidad()}");
@@ -735,7 +754,7 @@ do
             break;
     }
 
-} while (opcion != 6);
+} while (opcion != 8);
 class Producto
 {
     public int Codigo { get; set; }
@@ -833,6 +852,40 @@ class ArbolBST
             Console.WriteLine(nodo.Producto);
 
             InOrden(nodo.Derecho);
+        }
+    }
+
+     public void PreOrden()
+    {
+        PreOrdenRecursivo(raiz);
+    }
+
+ private void PreOrdenRecursivo(Nodo? nodo)
+    {
+        if (nodo != null)
+        {
+           
+            Console.WriteLine(nodo.Producto);
+
+            PreOrdenRecursivo(nodo.Izquierdo);
+            PreOrdenRecursivo(nodo.Derecho);
+        }
+    }
+    public void PosOrden()
+    {
+        PosOrdenRecursivo(raiz);
+    }
+    
+private void PosOrdenRecursivo(Nodo? nodo)
+    {
+        if (nodo != null)
+        {
+            PosOrdenRecursivo(nodo.Izquierdo);
+
+           
+
+            PosOrdenRecursivo(nodo.Derecho);
+             Console.WriteLine(nodo.Producto);
         }
     }
 
