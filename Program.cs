@@ -1020,6 +1020,45 @@ class Persona
 
 #endregion
 
+#region listas_adyacencia
+Grafo mapa=new Grafo();
+mapa.AgregarCiudad("Guayaquil");
+mapa.AgregarCiudad("Quito");
+mapa.AgregarCiudad("Cuenca");
+mapa.AgregarCiudad("Manta");
+
+mapa.Conectar("Guayaquil", "Cuenca");
+mapa.Conectar("Cuenca", "Manta");
+mapa.Conectar("Manta", "Quito");
+mapa.Mostrar();
+public class Grafo{
+    private Dictionary<string, List<string>> conexiones=new Dictionary<string, List<string>>();
+    public void AgregarCiudad(string Ciudad)
+{
+    if (!conexiones.ContainsKey(Ciudad))
+    {
+        conexiones.Add(Ciudad, new List<string>());
+    }
+}
+
+public void Conectar(string origen, string destino)
+{
+    conexiones[origen].Add(destino);
+    //conexiones[destino].Add(origen);
+}
+
+public void Mostrar()
+{
+    foreach(var ciudad in conexiones)
+    {
+        Console.Write(ciudad.Key +" -> ");
+        Console.WriteLine(string.Join(", ", ciudad.Value));
+    }
+}
+
+}
+#endregion
+
 
 
 
