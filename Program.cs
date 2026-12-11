@@ -435,6 +435,7 @@ else
 
 #region ColaBanco
 using System.Collections.Generic;
+using System.Formats.Tar;
 using System.Runtime.CompilerServices;
 
 /*Cliente cliente1=new Cliente();
@@ -620,7 +621,7 @@ electronico.Nombre="Laptop";
 electronico.Precio=1200M;
 electronico.Stock=10;
 
-Console.WriteLine(electronico.ToString());*/
+Console.WriteLine(electronico.ToString());
 
 using System;
 ArbolBST arbol = new ArbolBST();
@@ -971,7 +972,52 @@ private void PosOrdenRecursivo(Nodo? nodo)
 
         return nodo.Producto.Codigo;
     }
+}*/
+#endregion
+
+#region grafos
+/*Persona a=new Persona();
+
+a.Nombre="Ruben";
+a.Edad=30;
+a.Genero="Masculino";
+
+Console.WriteLine(a.ToString());
+
+Persona Juan=new Persona("Juan", 18, "H");
+
+Persona Maria=new Persona("Maria", 20, "M");
+
+Persona Jose=new Persona("Jose", 25, "H");
+
+Persona Carla=new Persona("Carla", 18, "M");
+
+Console.WriteLine(Carla.ToString());
+
+Console.WriteLine($"{Juan.Nombre} esta conectado con {Maria.Nombre}");
+Console.WriteLine($"{Maria.Nombre} esta conectado con {Jose.Nombre}");
+Console.WriteLine($"{Jose.Nombre} esta conectado con {Carla.Nombre}");
+Console.WriteLine($"{Carla.Nombre} esta conectado con {Juan.Nombre}");
+class Persona
+{
+   public string? Nombre {get; set;}
+    public int Edad {get; set;}
+    public string? Genero{get; set;}
+
+    public override string ToString()
+    {
+        return $"Nombre: {Nombre} | Edad:{Edad}  | Genero: {Genero}";
+    }
+    public Persona(string nombre, int edad, string genero)
+    {
+        Nombre=nombre;
+        Edad=edad;
+        Genero=genero;
+    }
 }
+
+*/
+
 #endregion
 
 
